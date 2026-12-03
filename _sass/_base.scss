@@ -220,168 +220,117 @@ ul.task-list input[type="checkbox"] {
   color: var(--global-theme-color);
 }
 
-// Hero Section
+// Intro (homepage top): plain two-column layout, no card
 
-.hero-section {
-  background: radial-gradient(circle at 92% 10%, rgba(79, 70, 229, 0.1), transparent 32%), var(--global-card-bg-color);
-  padding: 2.5rem 2rem;
-  position: relative;
-  border-radius: 18px;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-  border: 1px solid var(--global-divider-color);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
-  overflow: hidden;
+.about-content {
+  padding-top: 2.5rem;
 }
 
-.hero-content {
-  max-width: 870px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
+.intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--global-divider-color);
 }
 
-.profile-card-inner {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: flex-start !important;
-  gap: 1.5rem;
-}
-
-.profile-photo-wrapper {
-  flex: 0 0 160px;
-  width: 160px;
-  height: 160px;
-  overflow: hidden;
-  border-radius: 14px;
-}
-
-.profile-photo {
-  display: block !important;
-  width: 160px !important;
-  height: 160px !important;
-  max-width: 160px !important;
-  object-fit: cover;
-  border-radius: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.profile-info {
+.intro-text {
   flex: 1 1 0%;
   min-width: 0;
 }
 
-.profile-name {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 0.4rem;
-  line-height: 1.2;
+.intro-name {
   font-family: "Inter", sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.15;
   letter-spacing: -0.03em;
-  white-space: nowrap;
-
-  .first-name {
-    color: var(--global-theme-color);
-  }
+  margin: 0 0 0.5rem;
+  color: var(--global-text-color);
 }
 
-.profile-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  margin-bottom: 0.5rem;
+.intro-email {
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 1.5rem;
 
-  span {
-    font-size: 0.85rem;
-    color: var(--global-text-color-light);
-    line-height: 1.4;
-  }
-
-  .profile-status {
-    font-weight: 500;
+  strong {
     color: var(--global-text-color);
   }
 }
 
-.profile-email {
-  font-size: 0.82rem;
-  color: var(--global-text-color-light);
-  margin-bottom: 0.6rem;
+.intro-bio {
+  font-size: 1rem;
+  line-height: 1.75;
+
+  p {
+    margin-bottom: 0.9rem;
+  }
 }
 
-.profile-social-icons {
+.intro-links {
   display: flex;
-  gap: 0.4rem;
   flex-wrap: wrap;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  font-size: 0.85rem;
+
+  li {
+    display: flex;
+    align-items: center;
+
+    &:not(:last-child)::after {
+      content: "/";
+      margin: 0 0.6rem;
+      color: var(--global-divider-color);
+    }
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 
-.social-icon-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: var(--global-bg-color);
-  border: 1px solid var(--global-divider-color);
-  color: var(--global-text-color-light) !important;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
-  text-decoration: none !important;
+.intro-photo {
+  flex: 0 0 210px;
 
-  &:hover {
-    color: var(--global-theme-color) !important;
-    border-color: var(--global-theme-color);
-    background: rgba(79, 70, 229, 0.06);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(79, 70, 229, 0.15);
+  img {
+    display: block;
+    width: 210px;
+    height: 280px;
+    object-fit: cover;
+    object-position: 44% center;
+    border-radius: 8px;
   }
 }
 
 @media (max-width: 768px) {
-  .profile-card-inner {
-    flex-direction: column !important;
-    text-align: center;
-    align-items: center !important;
+  .intro {
+    flex-direction: column-reverse;
+    gap: 1.5rem;
   }
 
-  .profile-photo-wrapper {
-    flex: 0 0 130px;
-    width: 130px;
-    height: 130px;
+  .intro-name {
+    font-size: 2rem;
   }
 
-  .profile-photo {
-    width: 130px !important;
-    height: 130px !important;
-    max-width: 130px !important;
+  .intro-photo {
+    flex: none;
+
+    img {
+      width: 150px;
+      height: 200px;
+    }
   }
-
-  .profile-meta {
-    align-items: center;
-  }
-
-  .profile-social-icons {
-    justify-content: center;
-  }
-
-  .hero-section {
-    padding: 2rem 1.25rem;
-  }
-}
-
-// About Content
-
-.about-content {
-  padding-top: 2rem;
-}
-
-.about-bio {
-  font-size: 1.02rem;
-  line-height: 1.8;
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--global-divider-color);
 }
 
 .about-section {
@@ -474,11 +423,6 @@ ul.task-list input[type="checkbox"] {
 
 html[data-theme="dark"] .navbar {
   background-color: rgba(15, 23, 42, 0.8);
-}
-
-html[data-theme="dark"] .hero-section {
-  background: radial-gradient(circle at 92% 10%, rgba(34, 211, 238, 0.1), transparent 32%), var(--global-card-bg-color);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
 }
 
 .navbar .dropdown-menu {
