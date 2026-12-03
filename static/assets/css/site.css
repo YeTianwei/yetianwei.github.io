@@ -330,9 +330,13 @@ ol {
   margin-bottom: 2.25rem;
 }
 
-/* Matches the space the last news row leaves above the next heading. */
 .pub:last-child {
-  margin-bottom: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* Matches the space the last news row leaves above the next heading. */
+.pub-list {
+  padding-bottom: 0.9rem;
 }
 
 .pub-thumb {
@@ -340,10 +344,13 @@ ol {
   max-width: 25%;
 }
 
+/* Tall figures are fitted inside the cap so a thumbnail never runs past its entry's text. */
 .pub-thumb img {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 7.25rem;
+  object-fit: contain;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: #ffffff;
@@ -578,6 +585,10 @@ ol {
   .pub-thumb {
     flex: none;
     max-width: 100%;
+  }
+
+  .pub-thumb img {
+    max-height: none;
   }
 
   .exp-head {
