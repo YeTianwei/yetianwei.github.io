@@ -9,7 +9,9 @@ Standard library only. Run: python3 build.py
 
 from __future__ import annotations
 
+import datetime
 import html
+import json
 import re
 import shutil
 import sys
@@ -291,6 +293,27 @@ def redirect_page(target: str) -> str:
     )
 
 
+def render_json_ld(data: dict) -> str:
+    """Schema.org description of the site owner, for search engines."""
+    site = data["site"]
+    person = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": site["name"],
+        "givenName": site["first_name"],
+        "familyName": site["last_name"],
+        "url": site["url"] + "/",
+        "image": site["url"] + site["photo"],
+        "email": "mailto:" + site["email"],
+        "sameAs": [l["url"] for l in data.get("links", []) if re.match(r"https?://", l["url"])],
+    }
+    experience = data.get("experience", [])
+    if experience:
+        person["affiliation"] = {"@type": "CollegeOrUniversity", "name": experience[0]["institution"]}
+    # "</" must not appear inside a script element.
+    return json.dumps(person, ensure_ascii=False).replace("</", "<\\/")
+
+
 def render_index(data: dict, entries: list[dict]) -> str:
     site = data["site"]
     coauthors = data.get("coauthors", {})
@@ -307,6 +330,8 @@ def render_index(data: dict, entries: list[dict]) -> str:
         "news": render_news(data.get("news", [])),
         "publications": "\n".join(render_publication(e, site, coauthors) for e in entries),
         "experience": render_experience(data.get("experience", [])),
+        "json_ld": render_json_ld(data),
+        "updated": datetime.date.today().strftime("%b %Y"),
     }
     template = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
 
