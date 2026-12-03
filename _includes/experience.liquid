@@ -26,7 +26,7 @@
           {% else %}
             {{ item.institution }}
           {% endif %}
-          {% if item.department %}, {{ item.department }}{% endif %}
+          {%- if item.department %}, {{ item.department }}{% endif %}
         </div>
         {% if item.advisor %}
           <div class="experience-advisor">Advisor: {{ item.advisor }}</div>

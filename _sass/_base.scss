@@ -875,63 +875,48 @@ footer.sticky-bottom {
     margin-top: 0;
 
     li {
-      margin-bottom: 1rem;
-      padding: 1rem;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
+      margin-bottom: 2.25rem;
 
-      &:hover {
-        background: var(--global-card-bg-color);
-        border-color: var(--global-divider-color);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      }
+      .pub-thumb {
+        margin-bottom: 0.75rem;
 
-      .preview {
-        border-radius: 8px;
-        overflow: hidden;
-      }
-
-      .abbr {
-        margin-bottom: 0.5rem;
-
-        abbr {
-          display: inline-block;
-          background-color: var(--global-theme-color);
-          margin-bottom: 0.5rem;
-
-          a {
-            color: white;
-
-            &:hover {
-              text-decoration: none;
-            }
-          }
+        figure {
+          margin: 0;
         }
 
-        .award {
-          color: var(--global-theme-color) !important;
-          border: 1px solid var(--global-theme-color);
+        .preview {
+          display: block;
+          width: 100%;
+          border-radius: 8px;
+          border: 1px solid var(--global-divider-color);
         }
       }
 
       .title {
-        font-weight: bolder;
+        font-weight: 600;
+        font-size: 1.02rem;
+        line-height: 1.45;
+        margin-bottom: 0.3rem;
       }
 
       .author {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--global-text-color-light);
+
         a {
-          border-bottom: 1px dashed var(--global-theme-color);
+          color: inherit;
 
           &:hover {
-            border-bottom-style: solid;
+            color: var(--global-theme-color);
             text-decoration: none;
           }
         }
 
         > em {
-          border-bottom: 1px solid;
           font-style: normal;
+          font-weight: 600;
+          color: var(--global-text-color);
         }
 
         > span.more-authors {
@@ -946,24 +931,40 @@ footer.sticky-bottom {
         }
       }
 
+      .periodical {
+        font-size: 0.88rem;
+        color: var(--global-text-color-light);
+        margin-top: 0.15rem;
+      }
+
       .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.6rem;
+
         a.btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          margin: 0;
+          padding: 0.2rem 0.65rem;
           color: var(--global-text-color);
+          background: var(--global-card-bg-color);
           border: 1px solid var(--global-divider-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
-          border-radius: 8px;
-          font-size: 0.85rem;
+          border-radius: 6px;
+          font-size: 0.8rem;
           font-weight: 500;
-          transition: all 0.2s ease;
+          text-transform: none;
+          box-shadow: none;
+
+          i {
+            font-size: 0.8rem;
+            color: var(--global-text-color-light);
+          }
 
           &:hover {
-            color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
-            background: rgba(79, 70, 229, 0.04);
+            border-color: var(--global-text-color-light);
           }
         }
         a.award.btn {
@@ -1016,14 +1017,6 @@ footer.sticky-bottom {
         -ms-transition: 0.15s ease;
         -o-transition: 0.15s ease;
         transition: all 0.15s ease;
-      }
-
-      div.abstract.hidden {
-        border: dashed 1px var(--global-bg-color);
-      }
-
-      div.abstract.hidden.open {
-        border-color: var(--global-text-color);
       }
     }
     div.award.hidden {
@@ -1571,15 +1564,6 @@ ninja-keys::part(ninja-input-wrapper) {
 // Smooth scroll
 html {
   scroll-behavior: smooth;
-}
-
-// Abbr badges
-.publications ol.bibliography li .abbr abbr {
-  border-radius: 6px;
-  padding: 0.2rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
 // Experience Timeline
