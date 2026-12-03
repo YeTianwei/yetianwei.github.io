@@ -18,6 +18,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 experience: true # includes education and work experience
 social: false # includes social icons at the bottom of the page
 ---
+
 I am a first-year Ph.D. student in Computer Science at the [School of Computing](https://www.comp.nus.edu.sg/), [National University of Singapore](https://www.nus.edu.sg/), under the supervision of Prof. [Gim Hee Lee](https://www.comp.nus.edu.sg/~leegh/).
 
 I received my M.S. from [Wuhan University](https://www.whu.edu.cn/) in 2026, fortunately working with Prof. [Jiayi Ma](https://scholar.google.com/citations?user=73trMQkAAAAJ&hl=en&oi=ao) and Prof. [Yong Ma](https://scholar.google.com/citations?hl=en&user=x3Q8PHIAAAAJ&view_op=list_works&sortby=pubdate), and my B.E. from [Central South University](https://www.csu.edu.cn/) in 2024.
