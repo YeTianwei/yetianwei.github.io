@@ -202,7 +202,7 @@ ol {
 }
 
 .intro-name {
-  margin: 0 0 0.5rem;
+  margin: 0 0 1.25rem;
   font-size: 2.4rem;
   font-weight: 700;
   line-height: 1.15;
@@ -210,13 +210,14 @@ ol {
 }
 
 .intro-email {
-  margin: 0 0 1.5rem;
-  font-size: 0.82rem;
-  color: var(--muted);
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
 }
 
-.intro-email strong {
-  color: var(--text);
+.intro-email a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .intro-bio p {
@@ -327,6 +328,11 @@ ol {
   display: flex;
   gap: 1.75rem;
   margin-bottom: 2.25rem;
+}
+
+/* Matches the space the last news row leaves above the next heading. */
+.pub:last-child {
+  margin-bottom: 0.9rem;
 }
 
 .pub-thumb {
