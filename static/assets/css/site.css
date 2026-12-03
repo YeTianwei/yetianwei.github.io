@@ -1,0 +1,580 @@
+/* Homepage styles. Colours are defined once here and switched for dark mode. */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.08);
+  --border: #e5e7eb;
+  --code-bg: #f6f7f9;
+}
+
+/* Dark values: applied when the visitor's system is dark and they have not
+   chosen light, or when they picked dark with the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #818cf8;
+    --accent-soft: rgba(129, 140, 248, 0.14);
+    --border: #1e293b;
+    --code-bg: #1e293b;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --border: #1e293b;
+  --code-bg: #1e293b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* keep anchored headings clear of the sticky nav */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 930px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+.icon-defs {
+  position: absolute;
+}
+
+/* Top navigation */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 3.5rem;
+}
+
+.nav-name {
+  margin-right: auto;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.nav-name:hover {
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav-links a {
+  color: var(--muted);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+}
+
+/* Show the icon for the theme the button switches to. */
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
+  }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* Intro */
+
+.intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  padding: 3.5rem 0 2.25rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.intro-text {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.intro-name {
+  margin: 0 0 0.5rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.intro-email {
+  margin: 0 0 1.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.intro-email strong {
+  color: var(--text);
+}
+
+.intro-bio p {
+  margin: 0 0 0.9rem;
+}
+
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.intro-links li {
+  display: flex;
+  align-items: center;
+}
+
+.intro-links li:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.6rem;
+  color: var(--border);
+}
+
+.intro-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.intro-photo {
+  flex: 0 0 210px;
+}
+
+.intro-photo img {
+  display: block;
+  width: 210px;
+  height: 280px;
+  object-fit: cover;
+  object-position: 44% center;
+  border-radius: 8px;
+}
+
+/* Sections */
+
+.section {
+  margin-bottom: 2.75rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.2rem;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section-heading span {
+  font-size: 1.3rem;
+}
+
+/* News */
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 13rem; /* about four items; the rest scroll */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.news-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0.8rem 0.6rem 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.news-date {
+  flex-shrink: 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Publications */
+
+.pub-legend {
+  margin: -0.4rem 0 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pub {
+  display: flex;
+  gap: 1.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.pub-thumb {
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+
+.pub-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.pub-body {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.pub-title {
+  margin-bottom: 0.3rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.pub-authors {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.pub-authors a {
+  color: inherit;
+}
+
+.pub-authors a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pub-authors .me {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pub-venue {
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.btn .icon {
+  color: var(--muted);
+}
+
+.btn:hover {
+  border-color: var(--muted);
+  text-decoration: none;
+}
+
+.bibtex {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--code-bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+/* Experience */
+
+.exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.exp {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.exp-logo {
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+}
+
+.exp-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Logos are drawn for white paper; give them a white tile on dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .exp-logo {
+    padding: 4px;
+    border-radius: 8px;
+    background: #ffffff;
+  }
+}
+
+:root[data-theme="dark"] .exp-logo {
+  padding: 4px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.exp-body {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.exp-institution {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.exp-institution a {
+  color: inherit;
+}
+
+.exp-institution a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.exp-date {
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.exp-title {
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+}
+
+.exp-advisor {
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Footer */
+
+.footer {
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Small screens */
+
+@media (max-width: 768px) {
+  .intro {
+    flex-direction: column-reverse;
+    gap: 1.5rem;
+    padding-top: 2rem;
+  }
+
+  .intro-name {
+    font-size: 2rem;
+  }
+
+  .intro-photo {
+    flex: none;
+  }
+
+  .intro-photo img {
+    width: 150px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 576px) {
+  /* The name is the page heading right below, so the bar keeps only links. */
+  .nav-name {
+    display: none;
+  }
+
+  .nav-inner {
+    gap: 0.5rem;
+  }
+
+  .nav-links {
+    flex: 1;
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .pub {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pub-thumb {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .exp-head {
+    flex-direction: column;
+  }
+}
