@@ -1,81 +1,67 @@
 ---
 layout: default
 ---
-<!-- Hero Section -->
-<div class="hero-section">
-  <div class="hero-content">
-    <div class="profile-card">
-      <div class="profile-card-inner">
-        {% if page.profile.image %}
-          <div class="profile-photo-wrapper">
-            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-            <img src="{{ profile_image_path }}" alt="Profile image" class="profile-photo">
-          </div>
-        {% endif %}
-
-        <div class="profile-info">
-          <h1 class="profile-name">
-            {% if site.title == 'blank' %}
-              <span class="first-name">{{ site.first_name }}</span> {{ site.middle_name }}
-              {{ site.last_name }}
-            {% else %}
-              {{ site.title }}
-            {% endif %}
-          </h1>
-
-          <div class="profile-meta">
-            <span class="profile-status">{{ site.current_status }}</span>
-            <span class="profile-lab">{{ site.lab_info }}</span>
-            <span class="profile-affiliation">{{ site.affiliation }}</span>
-          </div>
-
-          <p class="profile-email">{{ site.email_contact }}</p>
-
-          <div class="profile-social-icons">
-            {% if site.scholar_userid %}
-              <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}" title="Google Scholar" class="social-icon-link">
-                <i class="ai ai-google-scholar"></i>
-              </a>
-            {% endif %}
-            {% if site.github_username %}
-              <a href="https://github.com/{{ site.github_username }}" title="GitHub" class="social-icon-link">
-                <i class="fab fa-github"></i>
-              </a>
-            {% endif %}
-            {% if site.linkedin_username %}
-              <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn" class="social-icon-link">
-                <i class="fab fa-linkedin"></i>
-              </a>
-            {% endif %}
-            {% if site.wechat_qr %}
-              <a id="WeChatBtn" title="WeChat" class="social-icon-link">
-                <i class="fa-brands fa-weixin"></i>
-              </a>
-              <div id="WeChatMod" class="wechat-modal">
-                <img src="{{ site.wechat_qr | prepend: 'assets/img/' | relative_url }}" alt="WeChat QR" id="WeChatQR">
-              </div>
-              {% include scripts/wechatModal.liquid %}
-            {% endif %}
-            {% if site.orcid_id %}
-              <a href="https://orcid.org/{{ site.orcid_id }}" title="ORCID" class="social-icon-link">
-                <i class="ai ai-orcid"></i>
-              </a>
-            {% endif %}
-            <a href="{{ '/assets/pdf/cv_TianweiYe.pdf' | relative_url }}" title="CV" class="social-icon-link">
-              <i class="ai ai-cv"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Main Content -->
+<!-- Intro: name, contact, bio and links on the left; photo on the right -->
 <div class="post about-content">
   <article>
-    <section class="about-bio">
-      {{ content }}
+    <section class="intro">
+      <div class="intro-text">
+        <h1 class="intro-name">
+          {% if site.title == 'blank' %}
+            {{ site.first_name }}
+            {{ site.middle_name }}
+            {{ site.last_name }}
+          {% else %}
+            {{ site.title }}
+          {% endif %}
+        </h1>
+
+        {% if site.email %}
+          <p class="intro-email"><strong>Email:</strong> {{ site.email }}</p>
+        {% endif %}
+
+        <div class="intro-bio">
+          {{ content }}
+        </div>
+
+        <ul class="intro-links">
+          {% if site.scholar_userid %}
+            <li>
+              <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}"><i class="ai ai-google-scholar"></i>Google Scholar</a>
+            </li>
+          {% endif %}
+          {% if site.email %}
+            <li>
+              <a href="mailto:{{ site.email }}"><i class="fa-regular fa-envelope"></i>Email</a>
+            </li>
+          {% endif %}
+          {% if site.github_username %}
+            <li>
+              <a href="https://github.com/{{ site.github_username }}"><i class="fa-brands fa-github"></i>GitHub</a>
+            </li>
+          {% endif %}
+          {% if site.linkedin_username %}
+            <li>
+              <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
+            </li>
+          {% endif %}
+          {% if site.orcid_id %}
+            <li>
+              <a href="https://orcid.org/{{ site.orcid_id }}"><i class="ai ai-orcid"></i>ORCID</a>
+            </li>
+          {% endif %}
+          <li>
+            <a href="{{ '/assets/pdf/cv_TianweiYe.pdf' | relative_url }}"><i class="ai ai-cv"></i>CV</a>
+          </li>
+        </ul>
+      </div>
+
+      {% if page.profile.image %}
+        <div class="intro-photo">
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          <img src="{{ profile_image_path }}" alt="{{ site.first_name }} {{ site.last_name }}">
+        </div>
+      {% endif %}
     </section>
 
     {% if page.news and site.announcements.enabled %}

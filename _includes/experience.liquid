@@ -1,32 +1,28 @@
 <div class="experience-list">
   {% for item in site.data.experience %}
     <div class="experience-item">
-      <div class="experience-icon">
-        {% if item.logo %}
-          <img src="{{ item.logo | relative_url }}" alt="{{ item.institution }}" class="experience-logo">
-        {% elsif item.icon %}
-          <i class="{{ item.icon }}"></i>
-        {% endif %}
-      </div>
+      {% if item.logo %}
+        <div class="experience-logo">
+          <img src="{{ item.logo | relative_url }}" alt="{{ item.institution }} logo">
+        </div>
+      {% endif %}
       <div class="experience-content">
         <div class="experience-header">
-          <h3 class="experience-title">{{ item.title }}</h3>
+          <h3 class="experience-institution">
+            {% if item.url %}
+              <a href="{{ item.url }}">{{ item.institution }}</a>
+            {% else %}
+              {{ item.institution }}
+            {% endif %}
+          </h3>
           <span class="experience-date">
             {{ item.year_start }}
-            {% if item.status %}
-              {{ item.status }}
-            {% elsif item.year_end %}
-              &mdash; {{ item.year_end }}
-            {% endif %}
+            {% if item.year_end %}&ndash; {{ item.year_end }}{% endif %}
           </span>
         </div>
-        <div class="experience-detail">
-          {% if item.url %}
-            <a href="{{ item.url }}" target="_blank">{{ item.institution }}</a>
-          {% else %}
-            {{ item.institution }}
-          {% endif %}
-          {% if item.department %}, {{ item.department }}{% endif %}
+        <div class="experience-title">
+          {{ item.title }}
+          {%- if item.department %}, {{ item.department }}{% endif %}
         </div>
         {% if item.advisor %}
           <div class="experience-advisor">Advisor: {{ item.advisor }}</div>
